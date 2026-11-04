@@ -24,6 +24,7 @@ link_file "$DOTFILES/git/config" "$HOME/.config/git/config"
 link_file "$DOTFILES/tmux/.tmux.conf" "$HOME/.config/tmux/tmux.conf"
 link_file "$DOTFILES/herdr/config.toml" "$HOME/.config/herdr/config.toml"
 link_file "$DOTFILES/starship/.config/starship.toml" "$HOME/.config/starship.toml"
+link_file "$DOTFILES/pi-agent/agents/verifier.md" "$HOME/.pi/agent/agents/verifier.md"
 # link_file "$DOTFILES/hypr/bindings.conf" "$HOME/.config/hypr/bindings.conf"
 # link_file "$DOTFILES/hypr/envs.conf" "$HOME/.config/hypr/envs.conf"
 # link_file "$DOTFILES/distrobox/.distroboxrc" "$HOME/.distroboxrc"
@@ -31,6 +32,7 @@ link_file "$DOTFILES/starship/.config/starship.toml" "$HOME/.config/starship.tom
 # directories
 # link_file "$DOTFILES/pipewire" "$HOME/.config/pipewire"
 # link_file "$DOTFILES/waybar" "$HOME/.config/waybar"
+link_file "$DOTFILES/pi-agent/extensions/verifier" "$HOME/.pi/agent/extensions/verifier"
 
 # opendeck profiles (copy to all device folders, symlinks not supported)
 for device_dir in "$HOME/.config/opendeck/profiles/"*/; do
