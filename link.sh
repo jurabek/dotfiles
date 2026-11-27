@@ -27,6 +27,10 @@ link_file "$DOTFILES/starship/.config/starship.toml" "$HOME/.config/starship.tom
 link_file "$DOTFILES/pi-agent/agents/verifier.md" "$HOME/.pi/agent/agents/verifier.md"
 # link_file "$DOTFILES/hypr/bindings.conf" "$HOME/.config/hypr/bindings.conf"
 # link_file "$DOTFILES/hypr/envs.conf" "$HOME/.config/hypr/envs.conf"
+link_file "$DOTFILES/hypr/rounding.lua" "$HOME/.config/hypr/rounding.lua"
+link_file "$DOTFILES/omarchy/hooks/post-update.d/restore-hypr-rounding" "$HOME/.config/omarchy/hooks/post-update.d/restore-hypr-rounding"
+link_file "$DOTFILES/omarchy/hooks/post-update.d/restore-hypr-rounding" "$HOME/.config/omarchy/hooks/post-boot.d/restore-hypr-rounding"
+link_file "$DOTFILES/omarchy/hooks/post-update.d/drop-unused-packages" "$HOME/.config/omarchy/hooks/post-update.d/drop-unused-packages"
 # link_file "$DOTFILES/distrobox/.distroboxrc" "$HOME/.distroboxrc"
 
 # directories

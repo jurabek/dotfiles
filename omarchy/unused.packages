@@ -1,0 +1,29 @@
+# Apps with no launch evidence. post-update hook drops these so migrations
+# cannot bring them back. Repo prefix is documentation; the hook uses the name.
+omarchy/openai-codex-desktop
+omarchy/cliamp
+omarchy/yt-dlp
+omarchy/hype
+omarchy/monologue
+omarchy/omacalc
+omarchy/omacut
+omarchy/omawrite
+omarchy/signed
+omarchy/disktree-bin
+extra/hypnotix
+extra/pinta
+extra/obsidian
+extra/moonlight-qt
+extra/xournalpp
+extra/kodi
+aur/open-tv
+aur/hopper
+
+# Left installed: ran at least once.
+# omarchy/voxtype-bin          986M  2026-08-28
+# aur/github-desktop-bin       350M  2026-09-23
+# extra/libreoffice-fresh      423M  2026-09-19
+# omarchy/localsend             68M  2026-09-06
+# omarchy/aether                20M  2026-09-13
+# extra/transmission-gtk         5M  2026-08-29
+# omarchy/gliff                 16M  installed 2026-11-27, never opened

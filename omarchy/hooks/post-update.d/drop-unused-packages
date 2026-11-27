@@ -1,0 +1,11 @@
+#!/bin/bash
+# Migrations reinstall some of these. Drop them again after update.
+set -euo pipefail
+
+list="${HOME}/dev/dotfiles/omarchy/unused.packages"
+[[ -f $list ]] || exit 0
+
+mapfile -t pkgs < <(awk -F/ '/^[[:alnum:]]/{print $NF}' "$list")
+(( ${#pkgs[@]} )) || exit 0
+
+omarchy-pkg-drop "${pkgs[@]}"

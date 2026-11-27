@@ -1,0 +1,21 @@
+#!/bin/bash
+# omarchy refresh/update can replace shipped hypr files. This file is not one of them.
+set -euo pipefail
+
+src="${HOME}/dev/dotfiles/hypr/rounding.lua"
+dest="${HOME}/.config/hypr/rounding.lua"
+look="${HOME}/.config/hypr/looknfeel.lua"
+line='require("hypr.rounding")'
+
+[[ -f $src ]] || exit 0
+
+mkdir -p "$(dirname "$dest")"
+if [[ ! -L $dest || $(readlink -f "$dest") != $(readlink -f "$src") ]]; then
+  ln -sfn "$src" "$dest"
+fi
+
+if [[ -f $look ]] && ! grep -Fq "$line" "$look"; then
+  printf '\n%s\n' "$line" >> "$look"
+fi
+
+hyprctl reload >/dev/null 2>&1 || true
