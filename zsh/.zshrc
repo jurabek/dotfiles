@@ -6,7 +6,13 @@ fi
 export GOPRIVATE="github.com/sumup/*"
 
 # env vars
-export ZSH="$HOME/.oh-my-zsh"
+# Oh My Zsh: distro package on CachyOS/Arch, user install elsewhere.
+if [[ -f /usr/share/oh-my-zsh/oh-my-zsh.sh ]]; then
+    export ZSH=/usr/share/oh-my-zsh
+else
+    export ZSH="$HOME/.oh-my-zsh"
+fi
+export ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.config/oh-my-zsh/custom}"
 export PATH="$PATH:$HOME/.local/go/bin:$HOME/.local/bin:$HOME/go/bin"
 
 # Skip OMZ update checks and completion dir audits (compaudit) on every start.
@@ -16,7 +22,13 @@ ZSH_DISABLE_COMPFIX=true
 # Which plugins would you like to load?
 # Standard plugins can be found in $ZSH/plugins/
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
-plugins=(git gh golang docker kubectl tmux zsh-autosuggestions zsh-syntax-highlighting zsh-you-should-use)
+plugins=(git gh golang docker kubectl tmux)
+for _plugin in zsh-autosuggestions zsh-syntax-highlighting zsh-you-should-use; do
+    if [[ -f $ZSH_CUSTOM/plugins/$_plugin/$_plugin.plugin.zsh || -f $ZSH/plugins/$_plugin/$_plugin.plugin.zsh ]]; then
+        plugins+=($_plugin)
+    fi
+done
+unset _plugin
 
 source "$ZSH/oh-my-zsh.sh"
 
@@ -29,8 +41,8 @@ fi
 export ARCHFLAGS="-arch $(uname -m)"
 
 alias cls=clear
-alias cd=z
-alias ls=lsd
+(( $+commands[zoxide] )) && alias cd=z
+(( $+commands[lsd] )) && alias ls=lsd
 alias uuidgen="$HOME/go/bin/uuidgen"
 
 # Cache generated init scripts so we do not fork starship/zoxide/fzf on every shell.

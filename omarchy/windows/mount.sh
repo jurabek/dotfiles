@@ -3,11 +3,16 @@
 # Re-run after a reinstall. ntfs3 refuses a dirty volume (Windows Fast Startup);
 # do not re-enable it. shortcut: no nofail, add it if a dirty volume should fail
 # fast instead of hanging an ls of /mnt/windows.
+# uid/gid: ntfs3 otherwise owns every file as root, and Steam treats the
+# drive as 0 bytes free when it cannot create .steam_exec_test. SUDO_UID is
+# set by the sudo re-exec; a direct root shell has neither and stays root-owned.
 set -euo pipefail
 
 UUID=905EE5175EE4F6BE
 MNT=/mnt/windows
-LINE="UUID=${UUID}  ${MNT}  ntfs3  defaults,noauto,x-systemd.automount  0  0"
+OWNER_UID=${SUDO_UID:-$(id -u)}
+OWNER_GID=${SUDO_GID:-$(id -g)}
+LINE="UUID=${UUID}  ${MNT}  ntfs3  defaults,noauto,x-systemd.automount,uid=${OWNER_UID},gid=${OWNER_GID}  0  0"
 
 ensure_line() {
   local fstab=$1

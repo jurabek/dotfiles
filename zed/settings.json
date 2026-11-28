@@ -104,7 +104,7 @@
   "ui_font_size": 18.0,
   "buffer_font_size": 14,
   "buffer_font_family": "JetBrainsMono Nerd Font Mono",
-  "theme": "Omarchy Sync",
+  "theme": "Catppuccin Mocha",
   "auto_install_extensions": {
     "html": true,
     "catppuccin": true,
